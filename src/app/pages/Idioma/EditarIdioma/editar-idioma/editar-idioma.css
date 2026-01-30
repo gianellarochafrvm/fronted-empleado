@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #4f1917;
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Layout */
+.wrap {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(500px, 92vw);
+  background: #7d1c16;
+  border-radius: 24px;
+  padding: 36px 28px 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card h1 {
+  text-align: center;
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* <CHANGE> Agregar estilos para form-group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f0d0cd;
+}
+
+/* "Píldora" ID */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eac4c1;
+  color: #5a2422;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 700;
+  width: fit-content;
+}
+
+/* Inputs */
+input,
+select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: none;
+  background-color: #ebccc7;
+  font-size: 14px;
+  outline: none;
+  color: #5a2422;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: 2px solid #f2dede;
+}
+
+input.invalid {
+  outline: 2px solid #ffd1d1;
+  background: #ffe9e9;
+}
+
+.error {
+  color: #ffd3d3;
+  font-size: 12px;
+  text-align: left;
+}
+
+/* Botones */
+button {
+  background-color: #f2dede;
+  color: #541b1b;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #e0bcbc;
+}
+
+.form button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.button-group {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 25px;
+}

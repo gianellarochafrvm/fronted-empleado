@@ -1,0 +1,51 @@
+<app-header></app-header>
+<div class="page">
+  <h1>Peliculas</h1>
+  <div class="tabla-container">
+    <table class="tabla-formatos">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Imágen</th>
+          <th>Título</th>
+          <th>Director</th>
+          <th>Duración</th>
+          <th>Fecha Estreno</th>
+          <th>Sinopsis</th>
+          <th>Estado</th>
+          <th>Género</th>
+          <th>Clasificación</th>
+          <th>Empleado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tipo of peliculas; track tipo.id) {
+        <tr
+          [class.selected]="selec === peliculas.indexOf(tipo)"
+          (click)="selectRow(peliculas.indexOf(tipo))"
+        >
+          <td>{{ tipo.id }}</td>
+          <td><img [src]="tipo.urlImagen" alt="Pelicula image" class="thumbnail" /></td>
+          <td>{{ tipo.titulo }}</td>
+          <td>{{ tipo.director }}</td>
+          <td>{{ tipo.duracion }}</td>
+          <td>{{ tipo.fechaEstreno }}</td>
+          <td>{{ tipo.sinopsis }}</td>
+          <!-- Agregar ?. para manejar valores null -->
+          <td>{{ tipo.estado?.nombre ?? 'Sin estado' }}</td>
+          <td>{{ tipo.genero?.nombre ?? 'Sin género' }}</td>
+          <td>{{ tipo.clasificacion?.nombre ?? 'Sin clasificación' }}</td>
+          <td>{{ tipo.empleado?.nombre ?? '' }} {{ tipo.empleado?.apellido ?? 'Sin empleado' }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <div class="button-group">
+      <button (click)="onBack()">VOLVER</button>
+      <button (click)="onNew()">NUEVO</button>
+      <button (click)="eliminar()">ELIMINAR</button>
+      <button (click)="editar()">EDITAR</button>
+    </div>
+  </div>
+</div>

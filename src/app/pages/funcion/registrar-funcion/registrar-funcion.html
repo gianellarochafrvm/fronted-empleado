@@ -1,0 +1,78 @@
+<div class="container">
+  <app-header></app-header>
+  <main class="form-card">
+    <h2>Registrar Función</h2>
+
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+      <!-- Película -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="pelicula">Película</label>
+          <select id="pelicula" formControlName="pelicula">
+            <option [ngValue]="null" disabled selected>Seleccione la película</option>
+            <option *ngFor="let p of peliculas" [ngValue]="p">{{ p.id }} - {{ p.titulo }}</option>
+          </select>
+        </div>
+        <!-- Formato -->
+        <div class="form-group">
+          <label for="formato">Formato</label>
+          <select id="formato" formControlName="formato">
+            <option [ngValue]="null" disabled selected>Seleccione el formato</option>
+            <option *ngFor="let f of formatos" [ngValue]="f">
+              {{ f.id }} - {{ f.nombre }} - ${{ f.precio }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Fecha y Sala -->
+      <div class="form-row">
+        <div class="form-group fecha">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" formControlName="fecha" />
+        </div>
+
+        <div class="form-group">
+          <label for="sala">Sala</label>
+          <select id="sala" formControlName="sala">
+            <option [ngValue]="null" disabled selected>Seleccione la sala</option>
+            <option *ngFor="let s of salas" [ngValue]="s">{{ s.id }} - Sala {{ s.nroSala }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Idioma -->
+      <div class="form-group">
+        <label for="idioma">Idioma</label>
+        <select id="idioma" formControlName="idioma">
+          <option [ngValue]="null" disabled selected>Seleccione el idioma</option>
+          <option *ngFor="let i of idiomas" [ngValue]="i">{{ i.id }} - {{ i.nombre }}</option>
+        </select>
+      </div>
+
+      <!-- Hora y Disponible -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="hora">Hora</label>
+          <input type="time" id="hora" formControlName="hora" />
+        </div>
+
+        <div class="form-group">
+          <label for="disponible">Disponible</label>
+          <select id="disponible" formControlName="disponible">
+            <option [ngValue]="true">Disponible</option>
+            <option [ngValue]="false">No disponible</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Registrar</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="botones">
+    <button class="btn" (click)="volver()">VOLVER</button>
+  </div>
+</div>

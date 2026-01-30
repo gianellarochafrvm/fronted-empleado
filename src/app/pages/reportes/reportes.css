@@ -1,0 +1,77 @@
+.contenedor {
+  background-color: #4f1917;
+  min-height: 100vh;
+  padding-top: 40px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  color: #ffffff;
+  text-align: center;
+}
+/* —— CARDS —— */
+.card {
+  background: #8a1009;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 40px;
+  transition: 0.2s ease-in-out;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1000px;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  color: white;
+}
+
+/* Contenedor del gráfico */
+.grafico-container {
+  width: 100%;
+  height: 300px;
+  margin: 0 auto;
+}
+
+/* Canvas */
+.grafico-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  border-radius: 10px;
+}
+.button-group {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 25px;
+  width: 100%;
+}
+
+.button-group button {
+  background-color: #f2dede;
+  color: #541b1b;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.button-group button:hover {
+  background-color: #e0bcbc;
+}

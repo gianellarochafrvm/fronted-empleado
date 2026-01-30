@@ -1,0 +1,31 @@
+<app-header></app-header>
+<div class="page">
+  <h1>Idiomas</h1>
+  <div class="tabla-container">
+    <table class="tabla-formatos">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tipo of idiomas; track tipo.id) {
+        <tr
+          [class.selected]="selec === idiomas.indexOf(tipo)"
+          (click)="seleccionar(idiomas.indexOf(tipo))"
+        >
+          <td>{{ tipo.id }}</td>
+          <td>{{ tipo.nombre }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <div class="button-group">
+      <button (click)="volver()">VOLVER</button>
+      <button (click)="nuevo()">NUEVO</button>
+      <button (click)="eliminar()">ELIMINAR</button>
+      <button (click)="editar()">EDITAR</button>
+    </div>
+  </div>
+</div>

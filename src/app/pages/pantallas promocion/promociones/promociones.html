@@ -1,0 +1,41 @@
+<app-header></app-header>
+<div class="page">
+  <h1>Promociones</h1>
+  <div class="tabla-container">
+    <table class="tabla-formatos">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Porcentaje de Descuento</th>
+          <th>Tipo ClienteId</th>
+          <th>Denominación Tipo Cliente</th>
+          <th>DíaId</th>
+          <th>Nombre Día</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tipo of promociones; track tipo.id) {
+        <tr
+          [class.selected]="selectedRow === promociones.indexOf(tipo)"
+          (click)="selectRow(promociones.indexOf(tipo))"
+        >
+          <td>{{ tipo.id }}</td>
+          <td>{{ tipo.nombre }}</td>
+          <td>{{ tipo.porcentajeDescuento }}</td>
+          <td>{{ tipo.tipoCliente.id }}</td>
+          <td>{{ tipo.tipoCliente.denominacion }}</td>
+          <td>{{ tipo.dia.id }}</td>
+          <td>{{ tipo.dia.nombre }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <div class="button-group">
+      <button (click)="onBack()">VOLVER</button>
+      <button (click)="onNew()">NUEVA</button>
+      <button (click)="onDelete()">ELIMINAR</button>
+      <button (click)="onEdit()">EDITAR</button>
+    </div>
+  </div>
+</div>
